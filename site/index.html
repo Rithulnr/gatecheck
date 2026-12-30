@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gatecheck · Release planner</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="budget.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><b><i></i> Gatecheck</b><small>RELEASE ENGINEERING</small></header>
+<main>
+<p class="eyebrow">01 &nbsp; / &nbsp; RELIABILITY PLANNER</p>
+<h1>Can we ship?</h1>
+<p>Check a planned release against your service’s error budget.</p>
+<div class="grid">
+<form id="planner">
+<h2>Traffic window</h2>
+<label>Total requests<input name="total" required type="number" min="1" max="10000000000" value="250000"></label>
+<label>Failed requests<input name="failed" required type="number" min="0" max="10000000000" value="92"></label>
+<label>Availability target<select name="target"><option value="9900">99.00%</option><option value="9950">99.50%</option><option value="9990" selected>99.90%</option><option value="9995">99.95%</option><option value="9999">99.99%</option></select></label>
+<label>Additional failures expected<input name="projected" required type="number" min="0" max="10000000000" value="48"></label>
+<div class="actions"><button type="button" id="stress">Try a failure spike</button><button type="reset">Reset</button></div>
+</form>
+<section aria-live="polite">
+<p id="state"></p>
+<div id="details">
+<div class="score" id="value"></div><div id="unit"></div>
+<div class="meter"><div id="used"></div><div id="future"></div></div>
+<div class="legend">Observed &nbsp; / &nbsp; Projected &nbsp; / &nbsp; Available</div>
+<dl><dt>Current availability</dt><dd id="observed"></dd>
+<dt>Allowed failures</dt><dd id="allowed"></dd>
+<dt>Before release</dt><dd id="before"></dd></dl>
+<button id="download">Export decision ↓</button>
+</div>
+</section>
+</div>
+<footer>Scenario only · Total requests stay fixed. The release converts some successful requests into failures. No traffic is collected.</footer>
+</main></body></html>

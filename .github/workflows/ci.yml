@@ -1,0 +1,48 @@
+name: Test, build and deliver
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test && node --check site/ui.js
+      - run: docker build -t gatecheck:$GITHUB_SHA .
+      - name: Deploy to temporary test container and check served files
+        run: |
+          set -eu
+          docker run -d --name gatecheck -p 127.0.0.1:8181:8080 gatecheck:$GITHUB_SHA
+          trap 'docker rm -f gatecheck' EXIT
+          for file in index.html style.css budget.js ui.js; do
+            curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8181/$file -o /tmp/$file
+            cmp site/$file /tmp/$file
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+        with:
+          path: site
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency: gatecheck-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: release

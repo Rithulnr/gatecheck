@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{--signal:#b8fc72;margin:0;background:#f6f6ef;color:#172e29;font:16px/1.5 Arial,sans-serif}
+.blocked{--signal:#ffae92}
+header,main{width:min(960px,91%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid #cdd7cc}
+b{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.7px}
+i{width:21px;height:22px;border:6px solid #1b694c;border-top:0;transform:skew(-16deg)}
+small,.eyebrow,#state{font: bold 12px monospace;letter-spacing:1.5px}
+.eyebrow{margin-top:45px;color:#267359}
+h1{font-size:clamp(42px,7vw,74px);letter-spacing:-.06em;line-height:1;margin:16px 0 0}
+h2{margin:0 0 24px;letter-spacing:-.7px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin:30px 0 18px}
+form,section{border-radius:18px;padding:clamp(18px,4vw,36px);min-width:0}
+form{background:#fff;border:1px solid #dae2da}
+section{background:#143932;color:white}
+label,.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;font-size:15px}
+.actions{margin-top:29px}
+input,select,button{font:inherit;color:inherit;background:#f5f7f3;padding:12px;border:1px solid #cbd7cf;border-radius:8px}
+input,select{width:43%;min-width:105px;font-variant-numeric:tabular-nums}
+button{cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(.91)}
+#state,.score{color:var(--signal);margin:0}
+.score{font-size:clamp(36px,6vw,73px);font-weight:bold;line-height:1.25;letter-spacing:-.05em;overflow-wrap:anywhere}
+.meter{display:flex;background:#47645b;height:12px;margin:24px 0 7px;border-radius:8px;overflow:hidden}
+#used{background:#fafbf5}
+#future{background:var(--signal)}
+.legend{font-size:12px;color:#d2e1da}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;margin:23px 0}
+dd{margin:0;text-align:right;font-weight:bold}
+#download{background:var(--signal);border:none;color:#113c2d;width:100%}
+footer{color:#53635d;font-size:13px;margin-bottom:35px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}small{font-size:9px}.eyebrow{margin-top:26px}}
