@@ -24,6 +24,12 @@ jobs:
           set -eu
           docker run -d --name gatecheck -p 127.0.0.1:8181:8080 gatecheck:$GITHUB_SHA
           trap 'docker rm -f gatecheck' EXIT
+          # Docker may accept a connection before the Nginx worker is ready.
+          if ! curl -fsS --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 \
+              http://127.0.0.1:8181/index.html -o /dev/null; then
+            docker logs gatecheck
+            exit 1
+          fi
           for file in index.html style.css budget.js ui.js; do
             curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8181/$file -o /tmp/$file
             cmp site/$file /tmp/$file
